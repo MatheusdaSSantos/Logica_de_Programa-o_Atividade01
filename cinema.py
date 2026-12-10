@@ -10,7 +10,6 @@ assentos = [
     [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
 ]
-
 valor = 25.00
 total_assentos = 0
 qtd_reservado = 0
@@ -23,10 +22,6 @@ while True:
     erro = False
 
     def validacao(valor, tipo):
-        # if valor > 12 and tipo == "linha":
-        #    mensagem = "Valor acima do limite!"
-        # if valor > 10 and tipo == "coluna":
-        #    mensagem = "Valor acima do limite!"
         return valor < 0
 
     def saudacao():
@@ -81,19 +76,10 @@ while True:
         total = valor * qtd_reservado
         return total
 
-    def resumo_final(
-        qtd_reservado,
-        qtd_livre,
-        perc_reservado,
-        perc_livre,
-        total_assentos,
-        total_arrecadado,
-    ):
+    def resumo_final(qtd_reservado, qtd_livre, perc_reservado, perc_livre, total_assentos, total_arrecadado):
         print("\nResumo final:")
         print(f"Total de assentos na sala: {total_assentos}.")
-        print(
-            f"Quantidade de assentos reservados  => {qtd_reservado} | {perc_reservado:.1f}%"
-        )
+        print(f"Quantidade de assentos reservados  => {qtd_reservado} | {perc_reservado:.1f}%")
         print(f"Quantidade de assentos disponiveis => {qtd_livre} | {perc_livre:.1f}%")
         print(f"Valor total arrecadado: R$ {total_arrecadado:.2f}")
 
@@ -103,14 +89,7 @@ while True:
         resumo = entrada_assento()
         if resumo is None:
             print("Valor negativo digitado, programa finalizando...")
-            resumo_final(
-                qtd_reservado,
-                qtd_livre,
-                perc_reservado,
-                perc_livre,
-                total_assentos,
-                total_arrecadado,
-            )
+            resumo_final(qtd_reservado, qtd_livre, perc_reservado, perc_livre, total_assentos, total_arrecadado)
             break
         else:
             linha, coluna = resumo
