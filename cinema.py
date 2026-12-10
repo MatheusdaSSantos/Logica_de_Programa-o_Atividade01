@@ -1,64 +1,74 @@
-assentos = [
-    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-]
+linhas = 10
+colunas = 12
+preco = 25.00
+largura = 40
+vermelho = "\033[91m"
+reset = "\033[0m"
+
+sala = []
+for l in range(linhas):
+    sala.append([0] * colunas)
+
+reservados = 0
+
+
+def sala_cinema():
+    print()
+    print("                   Tela".center(largura))
+    print(f"           {'_' * (largura)}")
+    print()
+    print("     ", end="")
+    for c in range(colunas):
+        print(f"{c:4}", end="")
+    print()
+    print()
+    for l in range(linhas):
+        print(f"{l:4} ", end="")
+        for c in range(colunas):
+            assentos = sala[l][c]
+            if assentos == 1:
+                print(f"{vermelho}{assentos:4}{reset}", end="")
+            else:
+                print(f"{assentos:4}", end="")
+        print()
+    print()
+
+
+print("Cinema - Reserva de assentos")
+print(f"Valor por assentos: R${preco:.2f}")
+print(f"Digite um numero negativo para encerrar.\n")
+
+sala_cinema()
 
 while True:
-    erro = False
+    try:
+        linha = int(input("Linhas:"))
+        if linha < 0:
+            break
+        coluna = int(input("Coluna:"))
+        if coluna < 0:
+            break
+    except ValueError:
+        print("\nDigite apenas numeros inteiros!\n")
+        continue
 
-    def saudacao(erro):
-        linha = ""
-        coluna = ""
-        print("Olá usuário, seja bem vindo!")
-        print("Escolha abaixo as coordenadas do seu assento: \n")
-        linha = int(input("Digite a fila do seu assento: "))
-        erro = validacao(linha, "linha", erro)
-        if erro:
-            return linha, coluna, erro
-        coluna = int(input("Digite o numero do seu assento: "))
-        erro = validacao(coluna, "coluna", erro)
-        if erro:
-            return linha, coluna, erro
-        print()
-        return linha, coluna, erro
-    
-    
+    if linha >= linhas or coluna >= colunas:
+        print("\nEsse assento não existe!\n")
+    elif sala[linha][coluna] == 1:
+        print("\nAssento já está reservado!\n")
+    else:
+        sala[linha][coluna] = 1
+        reservados += 1
+        print("\nReservado com sucesso!\n")
 
-    def exibir_assentos(matriz):
-        for linha in range(len(matriz)):
-            for coluna in range(len(matriz[0])):
-                print(f" {matriz[linha][coluna]}", end=" ")
-            print(f"- Fila {linha + 1:2}", end=" ")
-            print()
-        print(" 01 02 03 04 05 06 07 08 09 10 11 12\n")
+    print("Cinema - Reserva de assentos")
+    print(f"Valor por assentos: R${preco:.2f}")
+    print(f"Digite um numero negativo para encerrar.")
+    sala_cinema()
 
-    def entrada_coordenada(linha, coluna):
-        if assentos[linha-1][coluna-1] == 0:
-            assentos[linha-1][coluna-1] = 1
-        else:
-            print("Este lugar já está reservado!\n")
+total = linhas * colunas
+livres = total - reservados
 
-    def validacao(valor, tipo, erro):
-        #if valor > 12 and tipo == "linha":
-        #    mensagem = "Valor acima do limite!"
-        #if valor > 10 and tipo == "coluna":
-        #    mensagem = "Valor acima do limite!"
-        if valor < 0:
-            erro = True
-        return erro
-
-    exibir_assentos(assentos)
-    linha, coluna, erro = saudacao(erro)
-    if erro:
-        print("Valor negativo digitado, programa finalizando...")        
-        break
-    entrada_coordenada(linha, coluna)
-print("Fim do programa.")
+print(f"Reservados: {reservados} ({reservados / total * 100:.1f}%)")
+print(f"Livres: {livres} ({livres / total * 100:.1f}%)")
+print(f"Total arrecado: R${reservados * preco:.2f}")
