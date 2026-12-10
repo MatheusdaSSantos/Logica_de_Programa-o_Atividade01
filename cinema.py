@@ -14,8 +14,8 @@ reservados = 0
 
 def sala_cinema():
     print()
-    print("Tela".center(largura))
-    print(f"{'_' * (largura)}")
+    print("                   Tela".center(largura))
+    print(f"           {'_' * (largura)}")
     print()
     print("     ", end="")
     for c in range(colunas):
