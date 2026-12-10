@@ -2,6 +2,8 @@ linhas = 10
 colunas = 12
 preco = 25.00
 largura = 40
+vermelho = "\033[91m"
+reset = "\033[0m"
 
 sala = []
 for l in range(linhas):
@@ -23,39 +25,50 @@ def sala_cinema():
     for l in range(linhas):
         print(f"{l:4} ", end="")
         for c in range(colunas):
-            print(f"{sala[l][c]:4}", end="")
+            assentos = sala[l][c]
+            if assentos == 1:
+                print(f"{vermelho}{assentos:4}{reset}", end="")
+            else:
+                print(f"{assentos:4}", end="")
         print()
     print()
-sala_cinema()
 
+
+print("Cinema - Reserva de assentos")
+print(f"Valor por assentos: R${preco:.2f}")
+print(f"Digite um numero negativo para encerrar.\n")
+
+sala_cinema()
 
 while True:
     try:
-        linha = int(input("Linha: "))
+        linha = int(input("Linhas:"))
         if linha < 0:
             break
-        coluna = int(input("coluna: "))
+        coluna = int(input("Coluna:"))
         if coluna < 0:
             break
     except ValueError:
-        print(" Digite apenas numeros inteiros!")
+        print("\nDigite apenas numeros inteiros!\n")
         continue
 
     if linha >= linhas or coluna >= colunas:
-        print("Esse assento não existe!")
+        print("\nEsse assento não existe!\n")
     elif sala[linha][coluna] == 1:
-        print("Assento já reservado!")
+        print("\nAssento já está reservado!\n")
     else:
         sala[linha][coluna] = 1
         reservados += 1
-        print("Reservado com sucesso!")
-    sala_cinema()
+        print("\nReservado com sucesso!\n")
 
+    print("Cinema - Reserva de assentos")
+    print(f"Valor por assentos: R${preco:.2f}")
+    print(f"Digite um numero negativo para encerrar.")
+    sala_cinema()
 
 total = linhas * colunas
 livres = total - reservados
 
-print("\n ==== Resultado ====")
 print(f"Reservados: {reservados} ({reservados / total * 100:.1f}%)")
-print(f"Livre: {livres} ({livres / total * 100:.1f}%)")
-print(f"Total arrecadado: R${reservados * preco:.2f} ")
+print(f"Livres: {livres} ({livres / total * 100:.1f}%)")
+print(f"Total arrecado: R${reservados * preco:.2f}")
