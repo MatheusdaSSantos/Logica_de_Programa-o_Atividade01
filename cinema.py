@@ -55,7 +55,7 @@ while True:
             assentos[linha - 1][coluna - 1] = 1
             print("Lugar reservado com sucesso!")
         else:
-            print("\nEste lugar já está reservado! Tente outro.\n")
+            print("Este lugar já está reservado! Tente outro.\n")
 
     def calc_total_e_reservados(matriz):
         total = 0
